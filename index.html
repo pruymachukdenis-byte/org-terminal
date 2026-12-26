@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERMINAL // 290</title>
+  <style>
+    body {
+      margin: 0;
+      background: #070908;
+      color: #39ff7a;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 520px;
+      border: 1px solid #1d4d2c;
+      padding: 24px;
+      background: #0b110d;
+    }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 10px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 16px;
+      background: #070908;
+      color: #39ff7a;
+      border: 1px solid #39ff7a;
+      cursor: pointer;
+    }
+    .err { color: #ff4d4d; margin-top: 10px; min-height: 20px; }
+    #reward { display: none; margin-top: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div>&gt; ENTER ACCESS KEY</div>
+    <input id="pass" type="text" placeholder="***************" autocomplete="off" />
+    <button onclick="checkPass()">UNLOCK</button>
+    <div id="err" class="err"></div>
+
+    <div id="reward">
+      <h2>CONGRATULATIONS, YOU BROKE THE SYSTEM</h2>
+      <p>Your prize: <b>0 dollars and 0 subscriptions.</b></p>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "824681239450290";
+    function checkPass() {
+      const val = document.getElementById("pass").value.trim();
+      const err = document.getElementById("err");
+      const reward = document.getElementById("reward");
+      if (val === KEY) {
+        err.textContent = "";
+        reward.style.display = "block";
+      } else {
+        reward.style.display = "none";
+        err.textContent = "ACCESS DENIED // FALSE SIGNAL";
+      }
+    }
+  </script>
+</body>
+</html>
